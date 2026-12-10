@@ -340,7 +340,13 @@ class App(tk.Tk):
         self.bind("<Return>", lambda e: self.iniciar())
         self.bind("<Escape>", lambda e: self.limpar())
 
-    # ----- construção da tela -----
+   
+
+
+
+
+
+
     def _montar(self):
         raiz = tk.Frame(self, bg=BG)
         raiz.pack(fill="both", expand=True, padx=26, pady=22)
@@ -395,7 +401,12 @@ class App(tk.Tk):
         self.mapa.grid(row=1, column=0, sticky="nsew", pady=(14, 0))
         self.mapa.bind("<Configure>", lambda e: self.desenhar_mapa())
 
-        # tabela de resultados (largura total)
+        
+
+
+
+
+
         self.tabela = tk.Frame(raiz, bg=PAINEL, highlightbackground=LINHA,
                                highlightthickness=1)
         self.tabela.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(14, 0))
@@ -449,7 +460,12 @@ class App(tk.Tk):
                       highlightthickness=0 if destaque else 1, highlightbackground=LINHA)
         return b
 
-    # ----- ações -----
+
+
+
+
+
+
     def iniciar(self):
         ta, tb = self.ent_a.get().strip(), self.ent_b.get().strip()
         if not ta or not tb:
@@ -552,7 +568,11 @@ class App(tk.Tk):
         self.clipboard_append("\n".join(linhas))
         self._status("Resultado copiado para a área de transferência.")
 
-    # ----- mapa esquemático -----
+  
+
+
+
+
     def desenhar_mapa(self):
         cv = self.mapa
         cv.delete("all")
@@ -581,7 +601,12 @@ class App(tk.Tk):
         def X(lon): return w / 2 + (lon - lon_c) * kx * esc
         def Y(lat): return h / 2 - (lat - lat_c) * esc
 
-        # grade de coordenadas
+       
+
+
+
+
+
         lon_vis = (w / 2) / (kx * esc)
         lat_vis = (h / 2) / esc
         passo = next((p for p in (0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 30, 45)
@@ -600,20 +625,32 @@ class App(tk.Tk):
                            text=f"{abs(gn):g}°{'L' if gn >= 0 else 'O'}")
             g += passo
 
-        # rota
+       
+
+
+
         coords = []
         for la, lo in trilha:
             coords += [X(lo), Y(la)]
         cv.create_line(*coords, fill=ROTA, width=3, smooth=True)
 
-        # pontos
+        
+
+
+
+
         for (lat, lon, _), cor, letra in ((r["a"], PONTO_A, "A"), (r["b"], PONTO_B, "B")):
             lo = trilha[0][1] if letra == "A" else trilha[-1][1]
             x, y = X(lo), Y(lat)
             cv.create_oval(x - 7, y - 7, x + 7, y + 7, fill=cor, outline=PAINEL_2, width=2)
             cv.create_text(x, y - 18, text=letra, fill=cor, font=(FONTE, 11, "bold"))
 
-        # rótulo da distância no meio da rota
+        
+
+
+
+
+
         mid = trilha[len(trilha) // 2]
         cv.create_text(X(mid[1]), Y(mid[0]) + 18, fill=ROTA, font=(FONTE, 10, "bold"),
                        text=f"{fmt_num(r['elipsoidal_km'], 0)} km")
